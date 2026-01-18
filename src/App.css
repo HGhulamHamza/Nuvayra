@@ -1,0 +1,57 @@
+/* 1. Reset default margins, paddings, box-sizing */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. Prevent horizontal scroll globally */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 3. Force all sections and containers to respect 100% width */
+section,
+div,
+main,
+footer,
+header {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* 4. Images and videos should not overflow */
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 5. Optional: remove excessive margins on headings/paragraphs */
+h1, h2, h3, h4, h5, h6, p, ul, li {
+  margin: 0;
+  padding: 0;
+}
+
+/* 6. Flex containers: ensure flex children don’t overflow */
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0; /* gaps can cause overflow if not careful */
+}
+
+/* 7. For body background sections (like footer) */
+body > * {
+  overflow-x: hidden;
+}
+#root, .app-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
