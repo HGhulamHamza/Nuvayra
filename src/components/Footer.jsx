@@ -1,29 +1,58 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { FaInstagram, FaLinkedin, FaTiktok } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
-
-
-
 export default function Footer() {
-  const navigate=useNavigate();
+  const navigate = useNavigate();
+  const [theme, setTheme] = useState("dark");
+
+  // Detect theme from <html data-theme="">
+  useEffect(() => {
+    const currentTheme =
+      document.documentElement.getAttribute("data-theme") || "dark";
+    setTheme(currentTheme);
+
+    const observer = new MutationObserver(() => {
+      const updatedTheme =
+        document.documentElement.getAttribute("data-theme") || "dark";
+      setTheme(updatedTheme);
+    });
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <footer className="footer">
+    <footer className={`footer glass ${theme}`}>
       <div className="footer-top">
-        {/* LEFT SIDE */}
+        {/* LEFT */}
         <div className="footer-left">
           <h2 className="logo">
-            <span className="white">N u v a y r a </span><span className="black-dot"> .</span>
+            <span className="white">N u v a y r a </span>
+            <span className="black-dot">.</span>
           </h2>
+
           <div className="social-icons">
-            <a href="https://www.instagram.com/nuvayratech/" className="social"><FaInstagram /></a>
-            <a href="https://www.linkedin.com/company/nuvayraofficial/?viewAsMember=true" className="social"><FaLinkedin /></a>
-            <a href="#" className="social"><FaTiktok /></a>
+            <a href="https://www.instagram.com/nuvayratech/" className="social">
+              <FaInstagram />
+            </a>
+            <a
+              href="https://www.linkedin.com/company/nuvayraofficial/"
+              className="social"
+            >
+              <FaLinkedin />
+            </a>
+            <a href="#" className="social">
+              <FaTiktok />
+            </a>
           </div>
         </div>
 
-        {/* RIGHT SIDE */}
+        {/* RIGHT */}
         <div className="footer-right">
           <div className="footer-section">
             <h3>About Us</h3>
@@ -32,6 +61,7 @@ export default function Footer() {
               <li><a href="#">Our Mission</a></li>
             </ul>
           </div>
+
           <div className="footer-section">
             <h3>Projects</h3>
             <ul>
@@ -40,23 +70,47 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* CONTACT BUTTON ON RIGHT */}
-          <button className="contact-btn"  onClick={() => navigate("/contact")}
-          >Contact</button>
+          <button className="contact-btn" onClick={() => navigate("/contact")}>
+            Contact
+          </button>
         </div>
       </div>
 
       <hr />
-      <p className="copyright">© Copyright 2026. All Rights Reserved.</p>
+      <p className="copyright">
+        © Copyright 2026. All Rights Reserved.
+      </p>
 
       <style>{`
         .footer {
-          background-color: var(--grey);
-          color: var(--text);
-          padding: 30px 40px 20px 40px; /* overall height reduced */
-          font-family: 'Poppins', sans-serif;
           width: 100%;
+          padding: 30px 40px 20px;
           box-sizing: border-box;
+          font-family: 'Poppins', sans-serif;
+        }
+
+        /* ===== GLASS EFFECT ===== */
+        .footer.glass {
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        /* Dark Theme */
+       .footer.dark {
+  background: rgba(255, 255, 255, 0.06); /* closer to navbar */
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  color:white;
+}
+
+
+        /* Light Theme */
+        .footer.light {
+          background: rgba(0, 0, 0, 0.05);
+          color: #000;
+          border-top: 1px solid rgba(0,0,0,0.1);
         }
 
         .footer-top {
@@ -64,28 +118,16 @@ export default function Footer() {
           justify-content: space-between;
           flex-wrap: wrap;
           gap: 40px;
-          align-items: flex-start;
-        }
-
-        .footer-left {
-          display: flex;
-          flex-direction: column;
-          gap: 15px;
         }
 
         .logo {
           font-size: 32px;
           font-weight: 700;
-          letter-spacing: 3px; /* spacing increased */
+          letter-spacing: 3px;
         }
 
-        .logo .white {
-          color: #fff;
-        }
-
-        .logo .black-dot {
-          color: #000;
-        }
+        .logo .white { color: inherit; }
+        .logo .black-dot { color: #651D69; }
 
         .social-icons {
           display: flex;
@@ -93,73 +135,66 @@ export default function Footer() {
         }
 
         .social {
+          width: 40px;
+          height: 40px;
           display: flex;
           align-items: center;
           justify-content: center;
-          width: 40px;
-          height: 40px;
-          background: rgba(255,255,255,0.15);
           border-radius: 50%;
-          color: #fff;
           font-size: 18px;
+          color: inherit;
+          background: rgba(255,255,255,0.12);
           transition: all 0.3s ease;
+        }
+
+        .footer.light .social {
+          background: rgba(0,0,0,0.08);
         }
 
         .social:hover {
           color: #651D69;
-          background: rgba(101,29,105,0.2);
           transform: translateY(-3px);
         }
 
         .footer-right {
           display: flex;
           gap: 60px;
-          align-items: flex-start;
           flex-wrap: wrap;
         }
 
         .footer-section h3 {
-          font-size: 20px;
           margin-bottom: 12px;
-          font-weight: 600;
-          color: #fff; /* heading color white */
+          font-size: 20px;
         }
 
         .footer-section ul {
           list-style: none;
           padding: 0;
-          margin: 0;
           display: flex;
           flex-direction: column;
           gap: 8px;
         }
 
-        .footer-section ul li a {
-          color: #fff;
+        .footer-section a {
           text-decoration: none;
-          transition: color 0.3s ease;
+          color: inherit;
+          opacity: 0.8;
         }
 
-        .footer-section ul li a:hover {
+        .footer-section a:hover {
           color: #651D69;
+          opacity: 1;
         }
 
         .contact-btn {
-          margin-top: 10px;
-          align-self: flex-end; /* right side */
           padding: 12px 28px;
-          background-color: #651D69;
+          background: #651D69;
           color: #fff;
           border: none;
-          border-radius: 12px; /* rounded corners */
+          border-radius: 12px;
           cursor: pointer;
           font-weight: 600;
-          transition: all 0.3s ease;
-        }
-
-        .contact-btn:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 8px 15px rgba(101,29,105,0.35);
+          height:50px;
         }
 
         hr {
@@ -168,50 +203,31 @@ export default function Footer() {
           border-top: 1px solid rgba(255,255,255,0.2);
         }
 
+        .footer.light hr {
+          border-top: 1px solid rgba(0,0,0,0.15);
+        }
+
         .copyright {
           text-align: center;
-          color: rgba(255,255,255,0.7);
           font-size: 14px;
+          opacity: 0.7;
         }
-          .footer {
-  width: 100%;
-  max-width: 100%;
-  padding: 25px 40px; /* reduce height */
-  background-color: var(--grey);
-  overflow: hidden; /* prevent footer overflow */
-}
-
-.footer-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 20px; /* smaller gap to reduce total width */
-}
-
-.footer-left, .footer-right {
-  max-width: 100%;
-}
-
-.contact-btn {
-  align-self: flex-end; /* right side */
-  border-radius: 12px;
-  background-color: #651D69;
-}
 
         @media(max-width: 768px) {
           .footer-top {
             flex-direction: column;
             gap: 30px;
           }
+            /* Desktop only */
+@media (min-width: 769px) {
+  .contact-btn {
+    padding: 10px 36px;     /* less height, more width */
+    min-width: 140px;       /* professional CTA width */
+    font-size: 15px;
+    line-height: 1;
+  }
+}
 
-          .footer-right {
-            flex-direction: column;
-            gap: 20px;
-          }
-
-          .contact-btn {
-            align-self: flex-start; /* left aligned on mobile */
-          }
         }
       `}</style>
     </footer>

@@ -65,14 +65,14 @@ const teamMembers = [
     insta: "https://www.instagram.com/nuvayratech/",
     linkedin: "https://www.linkedin.com/company/nuvayraofficial/?viewAsMember=true",
   },
-  {
-    name: "Ammar Asghar",
-    role: "Digital Marketing & SEO Specialist",
-    description: "SEO and email marketing specialist optimizing campaigns to maximize digital reach.",
-    image: ammarImg,
-    insta: "https://www.instagram.com/nuvayratech/",
-    linkedin: "https://www.linkedin.com/company/nuvayraofficial/?viewAsMember=true",
-  },
+  // {
+  //   name: "Ammar Asghar",
+  //   role: "Digital Marketing & SEO Specialist",
+  //   description: "SEO and email marketing specialist optimizing campaigns to maximize digital reach.",
+  //   image: ammarImg,
+  //   insta: "https://www.instagram.com/nuvayratech/",
+  //   linkedin: "https://www.linkedin.com/company/nuvayraofficial/?viewAsMember=true",
+  // },
   {
     name: "Amna Tehreem",
     role: "WordPress Developer",
