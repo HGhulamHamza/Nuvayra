@@ -664,62 +664,25 @@ This approach is led by our CEO, Arisha Mazhar, who brings over 7 years of hands
     font-size: 16px;
   }
 }
+/* ✅ FIX: Featured Business Development card (MOBILE ONLY) */
 @media (max-width: 768px) {
-  .testimonial-wrapper {
-    position: relative;
-    width: 100%;
-  }
-
-  .nav-btn {
-    position: absolute;
-    top: -22px; /* slightly above card */
-  }
-
-  .nav-btn:first-of-type {
-    left: 12px;
-  }
-
-  .nav-btn:last-of-type {
-    right: 12px;
-  }
-}
-
-
-        @media (max-width: 900px) {
-          .cards {
-            grid-template-columns: 1fr;
-          }
-          .featured-card {
-            flex-direction: column;
-            text-align: center;
-          }
-          .featured-right {
-            flex: 1 1 100%;
-          }
-          .badge {
-            top: 10px;
-            right: 10px;
-          }
-            @media (max-width: 910px) {
-  .cards {
-    grid-template-columns: 1fr;
-  }
-  .cards > *:last-of-type {
-    min-width: 99%; /* slightly larger than default */
-    max-width: 90%; /* more space for content */
-  }
   .featured-card {
-    flex-direction: column;
-    text-align: center;
+    width: 98% !important;     /* slightly wider */
+    max-width: 98% !important;
+    padding: 26px;
+    box-sizing: border-box;
   }
+
   .featured-right {
-    flex: 1 1 100%;
+    font-size: 15px;           /* subtle reduction */
+    line-height: 1.55;
   }
-  .badge {
-    top: 10px;
-    right: 10px;
+
+  .featured-left h3 {
+    font-size: 22px;
   }
 }
+
 
         }
       `}</style>
